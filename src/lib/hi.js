@@ -257,4 +257,25 @@ export const HI = {
   "Theme parties, live counters, custom menus, outdoor setups — tell us the occasion and we'll design it.": 'थीम पार्टी, लाइव काउंटर, कस्टम मेन्यू, आउटडोर सेटअप — मौक़ा बताएं, हम डिज़ाइन करेंगे।',
   'Request custom quote': 'कस्टम कोट मांगें',
   'full menu': 'पूरा मेन्यू',
+
+  // ── New homepage per sketch ──
+  'Mehmaannawazi Ab Humari Zimedari': 'मेहमानवाज़ी अब हमारी ज़िम्मेदारी',
+  'Catering Video Side Show': 'कैटरिंग वीडियो साइड शो',
+  'Video coming soon': 'वीडियो जल्दी आएगी',
+  'Watch our team in action — live counters, tandoor setups, and the care we put into every dish.': 'हमारी टीम को एक्शन में देखें — लाइव काउंटर, तंदूर सेटअप, और हर डिश में हमारी मेहनत',
+  'Create Menu': 'मेन्यू बनाएं',
+  'Contact Us': 'संपर्क करें',
+  'Mobile No': 'मोबाइल नंबर',
+  'No. of Guests': 'मेहमानों की संख्या',
+  'Date of Occasion': 'कार्यकी तारीख़',
+  'Continue making an old menu (paused earlier)': 'पुराना बनाया हुआ मेन्यू जारी रखा है (बीच में रुका था)',
+  'Continue': 'आगे बढें',
+  'Chef is here to help': 'शेफ आपकी मदद के लिए यहां है',
+
+  // ── Welcome page ──
+  'Welcome': 'स्वागत',
+  'Guest': 'मेहमान',
+  'Select a package and choose dishes for your event': 'अपने इवेंट के लिए पैकेज चुनें और डिश सेलेक्ट करें',
+  'Tap to see categories': 'कैटेगरी देखने के लिए टैप करें',
+  'Continue to finalise': 'अंतिम करने के लिए आगे बढें',
 }

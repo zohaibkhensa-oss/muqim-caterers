@@ -3,6 +3,7 @@ import StorefrontLayout from '@/layouts/StorefrontLayout'
 import AdminLayout from '@/layouts/AdminLayout'
 
 import Landing from '@/pages/storefront/Landing'
+import Welcome from '@/pages/storefront/Welcome'
 import Packages from '@/pages/storefront/Packages'
 import PackageDetail from '@/pages/storefront/PackageDetail'
 import MenuLibrary from '@/pages/storefront/MenuLibrary'
@@ -27,6 +28,7 @@ export default function App() {
     <Routes>
       <Route element={<StorefrontLayout />}>
         <Route index element={<Landing />} />
+        <Route path="welcome" element={<Welcome />} />
         <Route path="packages" element={<Packages />} />
         <Route path="packages/:id" element={<PackageDetail />} />
         <Route path="menu" element={<MenuLibrary />} />

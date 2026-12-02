@@ -3,6 +3,7 @@ import { Menu as MenuIcon, X } from 'lucide-react'
 import { useState } from 'react'
 import { CONTACT } from '@/data/mock'
 import { useT, LanguageToggle } from '@/lib/i18n'
+import ChefAvatar from '@/components/ChefAvatar'
 
 const links = [
   { to: '/', label: 'Home', end: true },
@@ -102,6 +103,7 @@ export default function StorefrontLayout() {
           © {new Date().getFullYear()} Muqim Caterers
         </div>
       </footer>
+      <ChefAvatar />
     </div>
   )
 }

@@ -7,6 +7,7 @@ import {
 import { supabaseReady } from '@/lib/supabase'
 import { auth } from '@/lib/db'
 import { useT, LanguageToggle } from '@/lib/i18n'
+import ChefAvatar from '@/components/ChefAvatar'
 
 const nav = [
   { to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true },
@@ -144,6 +145,7 @@ export default function AdminLayout() {
           <Outlet />
         </main>
       </div>
+      <ChefAvatar />
     </div>
   )
 }
