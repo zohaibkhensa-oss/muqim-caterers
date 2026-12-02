@@ -278,4 +278,5 @@ export const HI = {
   'Select a package and choose dishes for your event': 'अपने इवेंट के लिए पैकेज चुनें और डिश सेलेक्ट करें',
   'Tap to see categories': 'कैटेगरी देखने के लिए टैप करें',
   'Continue to finalise': 'अंतिम करने के लिए आगे बढें',
+  'Type your message...': 'अपना संदेश टाइप करें...',
 }

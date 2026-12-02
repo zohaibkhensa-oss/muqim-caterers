@@ -1,11 +1,51 @@
-import { ChefHat, MessageCircle } from 'lucide-react'
+import { ChefHat, MessageCircle, Send, Loader2 } from 'lucide-react'
 import { useT } from '@/lib/i18n'
-import { useState } from 'react'
+import { useState, useRef, useEffect } from 'react'
+import { chatWithMuqim } from '@/lib/groq'
 
 // Floating chef/khadim avatar — always visible on all pages per the sketch.
 export default function ChefAvatar() {
   const t = useT()
   const [chatOpen, setChatOpen] = useState(false)
+  const [messages, setMessages] = useState([
+    { role: 'assistant', content: t('Namaste! I am Muqim. How can I help you with your catering enquiry?') }
+  ])
+  const [input, setInput] = useState('')
+  const [loading, setLoading] = useState(false)
+  const messagesEndRef = useRef(null)
+
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
+  }
+
+  useEffect(() => {
+    scrollToBottom()
+  }, [messages])
+
+  const sendMessage = async () => {
+    console.log('sendMessage called', { input, loading })
+    if (!input.trim() || loading) {
+      console.log('Message not sent - empty or loading')
+      return
+    }
+    const userMsg = { role: 'user', content: input }
+    console.log('Adding user message:', userMsg)
+    setMessages((prev) => [...prev, userMsg])
+    setInput('')
+    setLoading(true)
+
+    const response = await chatWithMuqim([...messages, userMsg], {})
+    setMessages((prev) => [...prev, response])
+    setLoading(false)
+  }
+
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault()
+      sendMessage()
+    }
+  }
+
   return (
     <>
       <div className="fixed bottom-4 right-4 z-40">
@@ -38,24 +78,50 @@ export default function ChefAvatar() {
               </button>
             </div>
             <div className="flex-1 p-4 overflow-y-auto bg-cream-50 space-y-3">
-              <div className="flex gap-2">
-                <div className="w-6 h-6 rounded-full bg-teal-700 shrink-0 overflow-hidden">
-                  <img src="/logo.jpeg" alt="Muqim" className="w-full h-full object-cover" />
+              {messages.map((msg, i) => (
+                <div key={i} className={`flex gap-2 ${msg.role === 'user' ? 'justify-end' : ''}`}>
+                  {msg.role === 'assistant' && (
+                    <div className="w-6 h-6 rounded-full bg-teal-700 shrink-0 overflow-hidden">
+                      <img src="/logo.jpeg" alt="Muqim" className="w-full h-full object-cover" />
+                    </div>
+                  )}
+                  <div className={`rounded-lg px-3 py-2 text-xs shadow-sm max-w-[220px] ${
+                    msg.role === 'user'
+                      ? 'bg-teal-700 text-cream-50'
+                      : 'bg-white text-stone-700'
+                  }`}>
+                    {msg.content}
+                  </div>
                 </div>
-                <div className="bg-white rounded-lg px-3 py-2 text-xs text-stone-700 shadow-sm max-w-[220px]">
-                  {t('Namaste! I am Muqim. How can I help you with your catering enquiry?')}
+              ))}
+              {loading && (
+                <div className="flex gap-2">
+                  <div className="w-6 h-6 rounded-full bg-teal-700 shrink-0 overflow-hidden">
+                    <img src="/logo.jpeg" alt="Muqim" className="w-full h-full object-cover" />
+                  </div>
+                  <div className="bg-white rounded-lg px-3 py-2 text-xs text-stone-500 shadow-sm">
+                    <Loader2 size={12} className="animate-spin" />
+                  </div>
                 </div>
-              </div>
+              )}
+              <div ref={messagesEndRef} />
             </div>
             <div className="p-3 border-t border-cream-200">
               <div className="flex gap-2">
                 <input
                   type="text"
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  onKeyDown={handleKeyDown}
                   placeholder={t('Type your message...')}
                   className="flex-1 rounded-full border border-cream-200 px-3 py-2 text-xs outline-none focus:border-teal-400"
                 />
-                <button className="w-8 h-8 rounded-full bg-teal-700 text-cream-50 flex items-center justify-center hover:bg-teal-600">
-                  <MessageCircle size={14} />
+                <button
+                  onClick={sendMessage}
+                  disabled={!input.trim() || loading}
+                  className="w-8 h-8 rounded-full bg-teal-700 text-cream-50 flex items-center justify-center hover:bg-teal-600 disabled:opacity-40 disabled:cursor-not-allowed"
+                >
+                  {loading ? <Loader2 size={12} className="animate-spin" /> : <Send size={12} />}
                 </button>
               </div>
             </div>
