@@ -28,12 +28,12 @@ export default function Landing() {
       {/* ── Hero banner with new slogan ── */}
       <section className="relative overflow-hidden bg-teal-950 text-cream-50">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(201,162,39,0.12),transparent_55%)]" />
-        <div className="max-w-5xl mx-auto px-4 py-20 md:py-28 text-center">
+        <div className="max-w-5xl mx-auto px-4 py-10 md:py-14 text-center">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="font-display text-4xl md:text-6xl font-semibold leading-tight mb-4"
+            className="font-display text-3xl md:text-5xl font-semibold leading-tight mb-3"
           >
             {t('Mehmaannawazi Ab Humari Zimedari')}
           </motion.h1>
@@ -41,7 +41,7 @@ export default function Landing() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-lg text-cream-200/80 max-w-2xl mx-auto"
+            className="text-base md:text-lg text-cream-200/80 max-w-2xl mx-auto"
           >
             {t('Muqim Caterers — Hazratganj, Lucknow')}
           </motion.p>
