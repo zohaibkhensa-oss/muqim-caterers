@@ -6,6 +6,20 @@ import { fmtINR, PACKAGE_PICKS } from '@/data/mock'
 import { ALL_DISHES } from '@/lib/procurement'
 import { useT } from '@/lib/i18n'
 
+// Category structure matching package cards
+const MENU_SECTIONS = [
+  { label: 'MUTTON', sections: ['Mutton — Main Course'] },
+  { label: 'CHICKEN', sections: ['Chicken — Main Course'] },
+  { label: 'FISH OR PRAWNS', sections: ['Fish & Prawns'] },
+  { label: 'SHORBA', sections: ['Shorba'] },
+  { label: 'BIRYANI OF RICE', sections: ['Biryani & Rice'] },
+  { label: 'ROTI KI TOKRI', sections: ['Roti ki Tokri'] },
+  { label: 'VEG MAIN COURSE', sections: ['Vegetarian — Main Course', 'Dal & Tawa', 'Soups'] },
+  { label: 'VEG STARTERS', sections: ['Veg Starters & Snacks'] },
+  { label: 'NON VEG STARTERS', sections: ['Non-Veg Starters', 'Zafraan Signature'] },
+  { label: 'DESSERTS', sections: ['Desserts', 'After Dinner'] },
+]
+
 export default function Welcome() {
   const t = useT()
   const navigate = useNavigate()
@@ -25,7 +39,7 @@ export default function Welcome() {
     navigate('/book')
   }
 
-  // PickRow reused from BookFlow
+  // Left card dropdown rows (Veg Starters, Non-Veg Starters, etc.)
   function PickRow({ pick }) {
     const [open, setOpen] = useState(false)
     const pool = ALL_DISHES.filter((d) => pick.sections.includes(d.section))
@@ -55,7 +69,7 @@ export default function Welcome() {
                       on ? 'bg-teal-700 text-cream-50' : blocked ? 'text-stone-300 cursor-not-allowed' : 'text-stone-600 hover:bg-cream-100'
                     }`}
                   >
-                    <span className={`w-3 h-3 rounded border grid place-items-center text-[8px] shrink-0 ${on ? 'bg-cream-50 border-cream-50 text-teal-800' : 'border-stone-300'}`}>
+                    <span className={`w-3 h-3 rounded border grid place-items-center text-[8px] shrink-0 ${on ? 'bg-cream-50 border-cream-50 text-teal-800' : 'border-stone-300 bg-white'}`}>
                       {on ? '✓' : ''}
                     </span>
                     {d.dish}
@@ -69,8 +83,45 @@ export default function Welcome() {
     )
   }
 
+  // Right panel checklist grouped by sub-headings (MUTTON, CHICKEN, etc.)
+  function Checklist() {
+    return (
+      <div className="space-y-6">
+        {MENU_SECTIONS.map((sec) => {
+          const pool = ALL_DISHES.filter((d) => sec.sections.includes(d.section))
+          if (!pool.length) return null
+          return (
+            <div key={sec.label}>
+              <h3 className="text-sm font-bold uppercase tracking-wider text-teal-700 border-b border-teal-100 pb-1 mb-2">
+                {t(sec.label)}
+              </h3>
+              <div className="space-y-1">
+                {pool.map((d) => {
+                  const on = dishes.some((x) => x.dish === d.dish)
+                  return (
+                    <button
+                      key={d.dish} type="button" onClick={() => toggleDish(d)}
+                      className={`w-full flex items-center gap-2 rounded-md px-2 py-1.5 text-left text-xs font-medium ${
+                        on ? 'bg-teal-700 text-cream-50' : 'text-stone-600 hover:bg-cream-100'
+                      }`}
+                    >
+                      <span className={`w-3.5 h-3.5 rounded-sm border grid place-items-center text-[9px] shrink-0 ${on ? 'bg-cream-50 border-cream-50 text-teal-800' : 'border-stone-300 bg-white'}`}>
+                        {on ? '✓' : ''}
+                      </span>
+                      • {d.dish}
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
+          )
+        })}
+      </div>
+    )
+  }
+
   return (
-    <div className="min-h-screen bg-cream-50 px-4 py-8 max-w-4xl mx-auto">
+    <div className="min-h-screen bg-cream-50 px-4 py-8 max-w-6xl mx-auto">
       <div className="bg-white rounded-2xl border border-cream-200 p-6 md:p-8 mb-6">
         <h1 className="font-display text-2xl md:text-3xl font-semibold text-teal-900 text-center mb-2">
           {t('Welcome')} {guestName}
@@ -79,28 +130,38 @@ export default function Welcome() {
           {t('Select a package and choose dishes for your event')}
         </p>
 
-        <div className="flex flex-col gap-4 items-center sm:flex-row sm:justify-center overflow-x-auto pb-2">
-          {packages.map((p) => (
-            <button
-              key={p.id}
-              onClick={() => setSelectedPkg(p)}
-              className={`w-56 shrink-0 rounded-2xl border-2 overflow-hidden text-left ${
-                selectedPkg?.id === p.id ? 'border-teal-600' : 'border-cream-200'
-              }`}
-            >
-              <div className={`px-4 py-3 ${selectedPkg?.id === p.id ? 'bg-teal-700 text-cream-50' : 'bg-gradient-to-br ' + p.gradient + ' text-white'}`}>
-                <p className="font-display font-semibold">{p.name}</p>
-                <p className="text-[11px] opacity-85 mt-0.5">{fmtINR(p.pricePerHead)}{t(' /head')}</p>
-              </div>
-              {selectedPkg?.id === p.id && PACKAGE_PICKS[p.id] ? (
-                <div>
-                  {PACKAGE_PICKS[p.id].map((pick) => <PickRow key={pick.label} pick={pick} />)}
-                </div>
-              ) : (
-                <div className="px-4 py-3 text-xs text-stone-400">{t('Tap to see categories')}</div>
-              )}
-            </button>
-          ))}
+        <div className="flex flex-col xl:flex-row gap-6 items-start">
+          {/* Left: package card with dropdowns */}
+          <div className="w-full xl:w-72 shrink-0">
+            <div className="flex flex-col gap-4 items-center xl:items-start overflow-x-auto pb-2">
+              {packages.map((p) => (
+                <button
+                  key={p.id}
+                  onClick={() => setSelectedPkg(p)}
+                  className={`w-56 shrink-0 rounded-2xl border-2 overflow-hidden text-left ${
+                    selectedPkg?.id === p.id ? 'border-teal-600' : 'border-cream-200'
+                  }`}
+                >
+                  <div className={`px-4 py-3 ${selectedPkg?.id === p.id ? 'bg-teal-700 text-cream-50' : 'bg-gradient-to-br ' + p.gradient + ' text-white'}`}>
+                    <p className="font-display font-semibold">{p.name}</p>
+                    <p className="text-[11px] opacity-85 mt-0.5">{fmtINR(p.pricePerHead)}{t(' /head')}</p>
+                  </div>
+                  {selectedPkg?.id === p.id && PACKAGE_PICKS[p.id] ? (
+                    <div>
+                      {PACKAGE_PICKS[p.id].map((pick) => <PickRow key={pick.label} pick={pick} />)}
+                    </div>
+                  ) : (
+                    <div className="px-4 py-3 text-xs text-stone-400">{t('Tap to see categories')}</div>
+                  )}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Right: full checklist grouped by sub-headings */}
+          <div className="flex-1 min-w-0 bg-cream-50 rounded-xl border border-cream-200 p-4 md:p-5 max-h-[500px] overflow-y-auto">
+            <Checklist />
+          </div>
         </div>
 
         <div className="flex items-center justify-between gap-4 mt-4">
